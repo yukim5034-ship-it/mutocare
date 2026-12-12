@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>뮤토 캣그라스 관리 안내 A</title>
 <meta name="claude:search" content="캣그라스를 받은 고객이 QR코드로 열어 보는 한 페이지 관리 안내입니다. 상단 메뉴 버튼으로 받자마자 보관, 노란 잎, 긴 잎 관리, 물 주기를 고르면 그 아래 그림 애니메이션과 자막, 짧은 안내가 바뀝니다. 아래로 인스타그램 링크, 전용 액세서리, 다이소 아이템, 자주 묻는 질문, 카카오톡 문의 버튼이 이어지는 분홍 톤의 모바일 랜딩 페이지입니다.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RZ39767LFC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RZ39767LFC');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -195,6 +197,7 @@ button,a.btn{font:inherit;cursor:pointer}
       카카오톡으로 문의하기
     </a>
     <small>매일 만나는 작은 대자연,<br>고양이를 위한 온전한 초록빛 선물,<br>뮤토 캣그라스</small>
+    <small style="margin-top:14px;font-size:12px;opacity:.8">방문 통계 수집을 위해 Google 애널리틱스를 사용합니다.</small>
   </div>
 </footer>
 
@@ -528,6 +531,19 @@ $("#shelf").innerHTML = itemHTML(ITEMS);
 $("#shelf2").innerHTML = itemHTML(DAISO);
 
 $("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+/* 통계(구글 애널리틱스) 이벤트 */
+const track = (name, params) => { try { gtag("event", name, params || {}); } catch (e) {} };
+tabsEl.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) track("tab_select", { tab: b.textContent.trim() }); });
+$("#kakao").addEventListener("click", () => track("kakao_click"));
+$("#insta").addEventListener("click", () => track("instagram_click"));
+$("#player").addEventListener("click", e => { if (e.target.closest(".again")) track("replay", { tab: cur }); });
+document.addEventListener("click", e => {
+  const it = e.target.closest(".item");
+  if (it) track(it.closest("#shelf2") ? "daiso_click" : "accessory_click", { item: (it.querySelector("h3") || it).textContent.trim() });
+  const q = e.target.closest(".faq summary");
+  if (q && !q.parentElement.open) track("faq_open", { question: q.textContent.trim() });
+});
 
 show(TABS[0].id);
 }
