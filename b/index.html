@@ -22,10 +22,10 @@
    PICTURE: 메뉴마다 12초짜리 그림 애니메이션, 자막이 함께 바뀜
    COLOUR and TYPE: 분홍 바탕, 진한 자주 글씨, 풀만 초록 / Jua 제목 + Noto Sans KR 본문
    LAYOUT: 메뉴 버튼 → 애니메이션 → 안내 → 액세서리 → 인스타 → 카카오톡, 한 줄 세로 흐름 */
-:root{color-scheme:light dark;--bg:light-dark(#e8f5e0,#16251a);--card:light-dark(#fff,#3a1f2c);--ink:light-dark(#3d0f24,#ffe4ec);--soft:light-dark(#8a4a64,#d9a6ba);--pink:light-dark(#e8457a,#ff7aa5);--line:light-dark(#c9e4b8,#34503a)}
+:root{color-scheme:light dark;--bg:light-dark(#e3f1fb,#142029);--card:light-dark(#fff,#3a1f2c);--ink:light-dark(#3d0f24,#ffe4ec);--soft:light-dark(#8a4a64,#d9a6ba);--pink:light-dark(#e8457a,#ff7aa5);--line:light-dark(#bcdaee,#2e4859)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
 a{color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 18px}
@@ -42,11 +42,20 @@ button,a.btn{font:inherit;cursor:pointer}
 .top{padding:10px 0 14px;display:flex;align-items:center;gap:10px}
 .logo{font-family:Jua,sans-serif;font-size:26px;color:var(--pink)}
 .top small{color:var(--soft);font-family:Jua,sans-serif;font-size:26px;line-height:1.2}
+.headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.prod{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:14px}
+.prod img{display:block;width:84px;height:84px;border-radius:18px;background:#fff;object-fit:cover;border:2px solid var(--line)}
+.prod b{font-family:Jua,sans-serif;font-weight:400;font-size:14px;line-height:1.2;text-align:center;max-width:110px;color:var(--ink);text-wrap:balance}
 .hello{font-size:clamp(28px,8vw,38px);padding:4px 0 16px}
 </style>
 <header class="wrap">
-  <span class="brand"><img src="img/logo-green.png" alt="mutogreens" width="147" height="22"></span>
-  <div class="top"><span class="logo">뮤토</span><small>캣그라스 관리 안내</small></div>
+  <div class="headrow">
+    <div>
+      <span class="brand"><img src="img/logo-green.png" alt="mutogreens" width="147" height="22"></span>
+      <div class="top"><span class="logo">뮤토</span><small>캣그라스 관리 안내</small></div>
+    </div>
+    <div class="prod"><img src="img/product.jpg" alt="베이직 / 점보 / 비기너 캣그라스" width="84" height="84"><b>베이직 / 점보 / 비기너</b></div>
+  </div>
   <h1 class="hello">우리 집에 온 캣그라스,<br>이렇게 돌봐 주세요</h1>
 </header>
 
@@ -62,7 +71,7 @@ button,a.btn{font:inherit;cursor:pointer}
 </nav>
 
 <style>
-.player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#ffd9e4;box-shadow:0 10px 30px -14px rgba(120,20,60,.45)}
+.player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#cde5f6;box-shadow:0 10px 30px -14px rgba(120,20,60,.45)}
 .player video,.player iframe,.player>svg{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .cap{position:absolute;left:0;right:0;bottom:10px;height:34px;pointer-events:none}
 .cap span{position:absolute;left:50%;transform:translateX(-50%);background:rgba(61,15,36,.84);color:#fff;padding:5px 14px;border-radius:99px;font-size:clamp(13px,3.6vw,16px);font-weight:500;white-space:nowrap}
@@ -83,6 +92,11 @@ button,a.btn{font:inherit;cursor:pointer}
 .flL{transform-origin:left center;animation:flL 12s infinite}@keyframes flL{0%{transform:rotate(0)}8%,100%{transform:rotate(-150deg)}}
 .flR{transform-origin:right center;animation:flR 12s infinite}@keyframes flR{0%{transform:rotate(0)}8%,100%{transform:rotate(150deg)}}
 .slide{animation:slide 12s infinite}@keyframes slide{0%,37%{transform:translateX(0)}52%,100%{transform:translateX(300px)}}
+.lid{animation:lid 12s infinite}@keyframes lid{0%,3%{transform:translate(0,0) rotate(0);opacity:1}12%{transform:translate(-30px,-80px) rotate(-14deg);opacity:1}18%,100%{transform:translate(-30px,-80px) rotate(-14deg);opacity:0}}
+.rinse{opacity:0;animation:rinse 12s infinite}@keyframes rinse{0%,35%{opacity:0}38%,50%{opacity:1}53%,100%{opacity:0}}
+.cat2{animation:cat2 12s infinite}@keyframes cat2{0%,51%{transform:translateX(200px)}59%,100%{transform:translateX(0)}}
+.slide3{animation:slide3 12s infinite}@keyframes slide3{0%,70%{transform:translateX(0)}82%,100%{transform:translateX(300px)}}
+.door3{transform-origin:right center;animation:door3 12s infinite}@keyframes door3{0%,83%{transform:scaleX(.1)}90%,100%{transform:scaleX(1)}}
 .door{transform-origin:right center;animation:door 12s infinite}@keyframes door{0%,53%{transform:scaleX(.1)}60%,100%{transform:scaleX(1)}}
 .cat{animation:cat 12s infinite}@keyframes cat{0%,68%{transform:translateX(170px)}80%,100%{transform:translateX(0)}}
 /* 노란 잎 */
@@ -128,7 +142,7 @@ button,a.btn{font:inherit;cursor:pointer}
 .sec .sub{color:var(--soft);margin:0 0 14px}
 .shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .item{flex:0 0 72%;max-width:240px;scroll-snap-align:start;background:var(--card);border-radius:20px;overflow:hidden;text-decoration:none}
-.item .pic{aspect-ratio:4/3;display:grid;place-items:center;background:light-dark(#ffd3e0,#4a2536)}
+.item .pic{aspect-ratio:4/3;display:grid;place-items:center;background:light-dark(#d3e8f6,#22394a)}
 .item .pic svg{width:58%;height:auto}
 .item .tx{padding:12px 14px 14px}
 .item h3{font-size:19px}
@@ -194,18 +208,18 @@ const KAKAO_URL = "https://pf.kakao.com/_bqehs/chat";   // 예: https://pf.kakao
 /* video: 비워 두면 그림 애니메이션이 나옵니다. mp4 주소나 유튜브 영상 ID를 넣으면 영상으로 바뀝니다.
    caps: 애니메이션 위에 차례로 나오는 자막 3개 */
 const TABS = [
-  {id:"arrival", label:"받자마자", title:"받자마자 냉장고에 넣어 주세요", lead:"큐트·핏·데일리 캣그라스는 포장할 때 물을 충분히 넣고 완전 포장해서 보내드려요. 포장 그대로 냉장 보관하시면 돼요.", video:"",
-   caps:["물을 넣어 완전 포장해 보내드려요","포장 그대로 냉장 보관하세요","긴 잎부터 먹이고, 짧은 잎은 키워요"],
-   steps:[["포장 그대로 냉장 보관","물을 충분히 넣어 포장했기 때문에 그대로 냉장고에 넣어 두시면 돼요."],["잎 길이가 다 달라요","일부러 긴 잎과 짧은 잎을 골고루 섞어서 보내드려요."],["긴 잎부터 먹여 주세요","긴 잎을 먼저 먹이고, 짧은 잎은 천천히 키워 가며 먹이면 오래 먹일 수 있어요."]]},
+  {id:"arrival", label:"받자마자", title:"받자마자 헹궈서 바로 먹여 주세요", lead:"흰 아이스박스에 담아 보내드려요. 포장을 풀고 물에 한 번 헹군 뒤 바로 급여하시면 돼요.", video:"",
+   caps:["아이스박스에서 꺼내 포장을 풀어요","물에 한 번 헹궈서 바로 먹여요","먹다 남은 건 냉장 보관해요"],
+   steps:[["포장을 풀어 주세요","받으시면 흰 아이스박스에서 꺼내 포장을 풀어 주세요."],["물에 한 번 헹궈 바로 급여","흐르는 물에 한 번 헹군 뒤 바로 먹이시면 돼요."],["남은 건 냉장 보관","먹다 남은 캣그라스는 냉장고에 보관하면 더 오래 먹일 수 있어요."]]},
   {id:"yellow", label:"노란 잎", title:"노란 잎은 상한 게 아니에요", lead:"새로 자라는 잎은 원래 노란색이에요. 빛을 받아야 초록색으로 변해요.", video:"",
    caps:["냉장고 안에서는 노란 잎으로 자라요","밝은 곳에 꺼내 두면","빛을 받아 초록색이 돼요"],
    steps:[["냉장고 안에서도 조금씩 자라요","짧은 잎은 냉장고 안에서도 천천히 자라요. 다만 빛이 없으니 노란색 그대로 자라요."],["밝은 곳에 두면 초록색으로","꺼내서 밝은 곳에 두면 잎이 빛을 받아 점점 초록색으로 변해요."],["그래도 헷갈린다면","사진을 찍어 아래 카카오톡으로 보내 주세요. 상태를 보고 알려드릴게요."]]},
   {id:"long", label:"긴 잎 관리", title:"길고 풍성한 잎은 잘라서 보관하세요", lead:"긴 잎은 실온에 두면 빨리 시들 수 있어요. 잘라 두면 끝까지 신선하게 먹일 수 있어요.", video:"",
    caps:["긴 잎은 실온에서 빨리 시들어요","잎만 잘라 냉장 보관, 사료 위에 솔솔","분무기로 물 주면 다시 자라요"],
    steps:[["잎만 가위로 잘라요","길게 자란 잎은 가위로 잎만 잘라 주세요."],["잘라낸 잎은 냉장 보관","따로 냉장 보관해 두었다가 사료 위에 뿌려 주면 돼요."],["싹은 한두 번 더 자라요","자른 자리에서 싹이 다시 자라니, 새로 난 신선한 잎을 먹이면 돼요."]]},
-  {id:"water", label:"물 주기", title:"계절마다 물 주는 방법이 달라요", lead:"머그컵이나 구멍 없는 화분에 꽂아 두실 때는 이렇게 해 주세요.", video:"",
-   caps:["겨울에는 컵 바닥에 물 1cm","여름에는 싱크대에서 흠뻑 주고","탈탈 털어 물기 없는 컵에 꽂아요"],
-   steps:[["겨울에는 물 1cm","컵이나 화분 바닥에 물을 1cm 정도 부어 주세요."],["여름에는 고인 물 없이","덥고 습한 날 고인 물은 썩은 냄새가 나고, 심하면 벌레가 꼬일 수 있어요."],["여름엔 흠뻑 주고 탈탈","싱크대에서 물을 흠뻑 준 뒤 탈탈 털어서, 물기 없는 컵이나 화분에 꽂아 주세요."]]}
+  {id:"water", label:"물 주기", title:"계절마다 물 주는 방법이 달라요", lead:"구멍 없는 쟁반에 올려 두실 때는 이렇게 해 주세요.", video:"",
+   caps:["겨울에는 쟁반에 물 1cm","여름에는 싱크대에서 흠뻑 주고","탈탈 털어 물기 없는 쟁반에 올려요"],
+   steps:[["겨울에는 물 1cm","쟁반 바닥에 물을 1cm 정도 부어 주세요."],["여름에는 고인 물 없이","덥고 습한 날 고인 물은 썩은 냄새가 나고, 심하면 벌레가 꼬일 수 있어요."],["여름엔 흠뻑 주고 탈탈","싱크대에서 물을 흠뻑 준 뒤 탈탈 털어서, 물기 없는 쟁반에 올려 주세요."]]}
 ];
 const FAQ = [
   [
@@ -284,8 +298,8 @@ const B = (x0, n, gap, base, h, vr, lean, col, cls = "") => {
 };
 const POT = (x, y, w, h) => `<ellipse cx="${x + w / 2}" cy="${y + h + 6}" rx="${w * .6}" ry="10" fill="rgba(120,20,60,.16)"/>
   <rect x="${x + 6}" y="${y - 7}" width="${w - 12}" height="11" rx="5" fill="${SOIL}"/>
-  <path d="M${x} ${y} H${x + w} L${x + w - w * .08} ${y + h} H${x + w * .08} Z" fill="#e8457a"/>
-  <rect x="${x}" y="${y}" width="${w}" height="${h * .22}" fill="#f47aa0"/>`;
+  <path d="M${x} ${y} H${x + w} L${x + w - w * .08} ${y + h} H${x + w * .08} Z" fill="#fff" stroke="#c9d3dc" stroke-width="3"/>
+  <rect x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h * .22}" fill="#eef2f5"/>`;
 const CAT = (cx, cy) => `<g>
   <path d="M${cx - 44} ${cy - 18} L${cx - 34} ${cy - 66} L${cx - 6} ${cy - 40} Z" fill="#f3e2c7"/>
   <path d="M${cx + 44} ${cy - 18} L${cx + 34} ${cy - 66} L${cx + 6} ${cy - 40} Z" fill="#f3e2c7"/>
@@ -322,50 +336,50 @@ const YB = () => {
   }
   return low + top;
 };
-const FLOOR =`<rect x="0" y="296" width="640" height="64" fill="rgba(232,69,122,.12)"/>`;
+const FLOOR =`<rect x="0" y="296" width="640" height="64" fill="rgba(60,120,170,.13)"/>`;
 
 /* ---- 메뉴별 장면 (12초 반복) ---- */
 const SCENES = {
   arrival: () => `${FLOOR}
     <g class="p1">
-      <ellipse cx="320" cy="322" rx="120" ry="10" fill="rgba(120,20,60,.16)"/>
-      <rect x="230" y="190" width="180" height="40" fill="#a87749"/>
+      <ellipse cx="320" cy="322" rx="120" ry="10" fill="rgba(40,70,100,.14)"/>
       <g class="rise">
-        <rect x="255" y="150" width="130" height="100" rx="14" fill="rgba(255,255,255,.65)" stroke="#fff" stroke-width="3"/>
-        ${B(282, 10, 9, 224, 42, 20, 7, G)}<rect x="274" y="218" width="92" height="22" rx="6" fill="${SOIL}"/>
-        <circle cx="270" cy="176" r="4" fill="#8fcdf0"/><circle cx="372" cy="196" r="5" fill="#8fcdf0"/><circle cx="364" cy="166" r="3" fill="#8fcdf0"/>
+        ${B(266, 13, 9, 232, 46, 22, 7, G)}
+        <rect x="250" y="226" width="140" height="22" rx="5" fill="#fff" stroke="#c9d3dc" stroke-width="3"/>
       </g>
-      <rect x="230" y="220" width="180" height="100" fill="#c99a62"/>
-      <rect x="305" y="220" width="30" height="100" fill="#e0bd8c"/>
-      <rect class="flL" x="230" y="212" width="90" height="10" fill="#b8875a"/>
-      <rect class="flR" x="320" y="212" width="90" height="10" fill="#b8875a"/>
+      <rect x="226" y="222" width="188" height="98" rx="6" fill="#fbfcfd" stroke="#d3dbe2" stroke-width="3"/>
+      <path d="M240 240 H400 M240 270 H400 M240 300 H400" stroke="#eef2f5" stroke-width="3"/>
+      <g class="lid"><rect x="218" y="206" width="204" height="20" rx="6" fill="#fff" stroke="#d3dbe2" stroke-width="3"/></g>
     </g>
     <g class="p2">
+      <path d="M392 40 H440 V60 H392 Z" fill="#c9d3dc"/><path d="M330 52 H400 V68 H346 Q330 68 330 84 V96 H314 V84 Q314 52 346 52 Z" fill="#aab8c6"/>
+      <g class="rinse"><path d="M322 98 V210" stroke="#8fcdf0" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+        <circle cx="300" cy="200" r="4" fill="#8fcdf0"/><circle cx="346" cy="196" r="5" fill="#8fcdf0"/><circle cx="286" cy="214" r="3" fill="#8fcdf0"/><circle cx="360" cy="214" r="4" fill="#8fcdf0"/></g>
+      <ellipse cx="320" cy="292" rx="96" ry="9" fill="rgba(40,70,100,.14)"/>
+      <g class="sway">${B(260, 14, 9, 268, 56, 24, 8, G)}</g>
+      <rect x="244" y="262" width="152" height="24" rx="5" fill="#fff" stroke="#c9d3dc" stroke-width="3"/>
+      <g class="cat2">${CAT(500, 200)}</g>
+    </g>
+    <g class="p3">
       <rect x="400" y="56" width="140" height="264" rx="14" fill="#eef3f8" stroke="#c9d6e3" stroke-width="3"/>
       <rect x="410" y="66" width="120" height="244" rx="8" fill="#d8e9f7"/>
       <rect x="410" y="232" width="120" height="5" fill="#b7cde0"/><rect x="410" y="150" width="120" height="5" fill="#b7cde0"/>
-      <g class="slide">
-        <rect x="112" y="170" width="100" height="62" rx="10" fill="rgba(255,255,255,.75)" stroke="#fff" stroke-width="3"/>
-        ${B(132, 7, 9, 214, 30, 14, 5, G)}<rect x="126" y="210" width="72" height="16" rx="5" fill="${SOIL}"/>
+      <g class="slide3">
+        ${B(130, 8, 9, 222, 24, 12, 5, G)}
+        <rect x="116" y="218" width="96" height="18" rx="5" fill="#fff" stroke="#c9d3dc" stroke-width="3"/>
       </g>
-      <g class="door"><rect x="400" y="56" width="140" height="264" rx="14" fill="#f7fafc" stroke="#c9d6e3" stroke-width="3"/><rect x="414" y="150" width="8" height="64" rx="4" fill="#c9d6e3"/></g>
-    </g>
-    <g class="p3">
-      <g class="sway">${B(212, 12, 18, 252, 140, 40, 12, G)}</g>
-      ${B(220, 12, 18, 252, 34, 16, 5, G2)}
-      ${POT(196, 252, 250, 52)}
-      <g class="cat">${CAT(520, 170)}</g>
+      <g class="door3"><rect x="400" y="56" width="140" height="264" rx="14" fill="#f7fafc" stroke="#c9d6e3" stroke-width="3"/><rect x="414" y="150" width="8" height="64" rx="4" fill="#c9d6e3"/></g>
     </g>`,
 
   yellow: () => `
-    <rect x="0" y="0" width="640" height="360" fill="#fff3d6"/>
+    <rect x="0" y="0" width="640" height="360" fill="#f3f9fd"/>
     <rect x="70" y="30" width="320" height="220" rx="10" fill="#cfe8ff" stroke="#fff" stroke-width="10"/>
     <path d="M230 30 V250 M70 140 H390" stroke="#fff" stroke-width="8"/>
     <g class="sun"><circle cx="330" cy="88" r="30" fill="#ffcf4d"/>
       <path d="M330 40 V28 M330 148 V136 M282 88 H270 M390 88 H378 M296 54 L288 46 M364 122 L372 130 M364 54 L372 46 M296 122 L288 130" stroke="#ffcf4d" stroke-width="6" stroke-linecap="round"/></g>
     <g class="dark"><rect x="0" y="0" width="640" height="360" fill="#22304a"/>
       <rect x="0" y="120" width="640" height="6" fill="#33476a"/><circle cx="560" cy="40" r="14" fill="#9fb9e0" opacity=".6"/></g>
-    <rect x="0" y="300" width="640" height="60" fill="#f6c9d7"/>
+    <rect x="0" y="300" width="640" height="60" fill="#b6d6ec"/>
     ${YB()}
     ${POT(230, 250, 220, 52)}`,
 
@@ -401,11 +415,11 @@ const SCENES = {
       <path d="M152 110 Q158 160 160 280" stroke="#8fcdf0" stroke-width="5" fill="none"/></g>
     ${B(118, 10, 9, 262, 86, 30, 8, G)}
     <rect x="112" y="258" width="96" height="46" rx="6" fill="${SOIL}"/>
-    <rect class="wl" x="104" y="290" width="112" height="16" fill="#7cc3ee" opacity=".75"/>
-    <rect x="100" y="190" width="120" height="120" rx="14" fill="rgba(255,255,255,.35)" stroke="#9bb3cc" stroke-width="5"/>
-    <path d="M220 220 Q258 222 256 250 Q254 276 220 278" stroke="#9bb3cc" stroke-width="9" fill="none"/>
-    <path d="M232 290 V306 M228 290 H236 M228 306 H236" stroke="#2d4f7a" stroke-width="2"/>
-    <text x="242" y="304" font-family="Jua,sans-serif" font-size="18" fill="#2d4f7a">1cm</text>
+    <rect class="wl" x="68" y="292" width="184" height="12" rx="3" fill="#7cc3ee" opacity=".75"/>
+    <path d="M60 268 H260 L250 306 Q249 309 246 309 H74 Q71 309 70 306 Z" fill="rgba(255,255,255,.35)" stroke="#9bb3cc" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M64 272 H256" stroke="rgba(255,255,255,.8)" stroke-width="3"/>
+    <path d="M268 292 V306 M264 292 H272 M264 306 H272" stroke="#2d4f7a" stroke-width="2"/>
+    <text x="278" y="306" font-family="Jua,sans-serif" font-size="17" fill="#2d4f7a">1cm</text>
     <path d="M440 28 H500 V52 H488 V64 H452 V52 H440 Z" fill="#9aa7b4"/><rect x="462" y="64" width="16" height="22" fill="#7d8996"/>
     <path class="fst" d="M470 88 V130" stroke="#8fcdf0" stroke-width="8" stroke-linecap="round"/>
     <g class="bun">
@@ -413,8 +427,8 @@ const SCENES = {
       <rect x="422" y="130" width="96" height="46" rx="6" fill="${SOIL}"/>
       <g class="drop" fill="#7cc3ee"><circle cx="404" cy="140" r="5"/><circle cx="536" cy="146" r="5"/><circle cx="410" cy="176" r="4"/><circle cx="532" cy="180" r="4"/><circle cx="470" cy="194" r="4"/><circle cx="398" cy="108" r="3"/><circle cx="544" cy="112" r="3"/></g>
     </g>
-    <rect x="410" y="190" width="120" height="120" rx="14" fill="rgba(255,255,255,.35)" stroke="#d3a35d" stroke-width="5"/>
-    <path d="M530 220 Q568 222 566 250 Q564 276 530 278" stroke="#d3a35d" stroke-width="9" fill="none"/>`
+    <path d="M370 268 H570 L560 306 Q559 309 556 309 H384 Q381 309 380 306 Z" fill="rgba(255,255,255,.35)" stroke="#d3a35d" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M374 272 H566" stroke="rgba(255,255,255,.8)" stroke-width="3"/>`
 };
 
 const tabsEl = $("#tabs");
